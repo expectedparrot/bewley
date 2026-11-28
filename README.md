@@ -34,7 +34,7 @@ and `bewley guide` for the complete command catalog.
 
 **Try it with no data of your own:** that corpus ships inside the package.
 
-Planning a study with Bewley? Read the [workflow guide](src/bewley/docs_content/workflow.md) before drafting the plan. It is available before installation.
+Run `bewley guide` for the workflow and `bewley next` in the project directory for the next step. The [workflow guide](src/bewley/docs_content/workflow.md) is also available before installation.
 
 ```bash
 bewley example fetch adams-letters

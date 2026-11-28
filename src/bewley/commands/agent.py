@@ -109,8 +109,9 @@ def command_catalog() -> list[dict]:
             is_option = any(option.startswith('-') for option in options)
             entry = {'name':param.name,'required':param.required,'options':options if is_option else [],
                      'default':param.default,'multiple':getattr(param,'multiple',False),'help':getattr(param,'help',None)}
-            if hasattr(param.type, 'choices'):
-                entry['choices'] = list(param.type.choices)
+            choices = getattr(getattr(param, 'type', None), 'choices', None)
+            if choices is not None:
+                entry['choices'] = list(choices)
             parameters.append(entry)
             if param.required:
                 if is_option:
